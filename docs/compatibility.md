@@ -2,9 +2,15 @@
 
 [한국어](compatibility.ko.md)
 
-SimpleLift 0.3.3-SNAPSHOT targets Minecraft 1.13 through 26.3 with one Java 8 bytecode JAR.
+SimpleLift 0.4.0 targets Minecraft 1.13 through 26.3 with one Java 8 bytecode JAR.
 
 The implementation uses the Spigot 1.13.2 API and a small compatibility layer. It does not use NMS or Minecraft implementation classes. Not every intermediate release was tested.
+
+## 0.4.0 validation
+
+- All 51 tests passed against the Spigot 1.13.2 API on JDK 21 and Paper API `26.3.build.273-stable` on JDK 25. The distributable uses the Spigot baseline and Java 8 bytecode.
+- On Paper 26.3 build 273, an empty call counted zero rides and an armor stand trip counted one ride and zero player boardings. Totals survived a normal stop and restart.
+- The distribution initializes bStats project 35850. Tests verify that the SDK schedules reporting when enabled and leaves the queue empty when the global opt-out is set.
 
 ## 0.3.3-SNAPSHOT validation
 

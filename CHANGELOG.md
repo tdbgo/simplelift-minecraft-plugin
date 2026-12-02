@@ -2,6 +2,12 @@
 
 All notable changes to SimpleLift are recorded here. Versions follow the value in `build.gradle.kts`.
 
+## 0.4.0 — 2026-12-02
+
+- Add persistent ride and player boarding counts and the operator command `/lift stats`.
+- Register the official Bukkit project `playcity-simplelift` (ID 35850) and enable standard bStats metrics according to the server-wide opt-out.
+- Update the supported range displayed by `/lift info` to Minecraft 1.13–26.3 in all 30 locales.
+
 ## 0.3.3-SNAPSHOT — 2026-10-24
 
 - Add an optional low, descending three-note `hotel` arrival chime. Material assignments

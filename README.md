@@ -97,7 +97,7 @@ Minecraft 1.12 and older cannot load the plugin at all, because `api-version: '1
 
 1. Stop the server and back up the world and the `plugins` directory.
 2. Remove the old Lift or LiftReloaded JAR if one is present. Do not run them alongside SimpleLift.
-3. Copy `SimpleLift-0.3.3-SNAPSHOT.jar` into `plugins`.
+3. Copy `SimpleLift-0.4.0.jar` into `plugins`.
 4. Start the server normally and read the console. SimpleLift logs `SimpleLift <version> enabled on <server version>`, and logs the imported legacy configuration path if it imported one.
 5. Run `/lift info` and ride an existing elevator.
 
@@ -137,16 +137,32 @@ The image is a design reference, not an in-game screenshot.
 |---|---|---|
 | `/lift` or `/lift info` | Prints the plugin version and the supported range | `lift` |
 | `/lift reload` | Validates and re-reads `config.yml` | `lift.reload` |
+| `/lift stats` | Shows cumulative ride departures and player boardings on this server | `lift.stats` |
 
-`/simplelift` is an alias of `/lift`. Both subcommands offer tab completion, and `reload` is only suggested to players who hold `lift.reload`.
+`/simplelift` is an alias of `/lift`. Tab completion shows the subcommands the sender may use.
 
 | Permission | Grants | Default |
 |---|---|---|
 | `lift` | Riding a lift and using the base command | Everyone |
 | `lift.change` | Changing the destination on a control sign | Everyone |
 | `lift.reload` | Reloading the configuration | Operators |
+| `lift.stats` | Viewing server usage | Operators |
 
 `/lift reload` never leaves the server in a broken state. If the new file fails validation, the error is reported to the sender and logged, and the previously loaded settings stay active. A successful reload ends every open floor-selection session; rides already in progress finish with the settings they started with.
+
+## Server usage statistics
+
+Operators can use `/lift stats` to see cumulative departures and player boardings. Two players leaving together count as one ride and two boardings. A mob-only departure counts as one ride and zero player boardings. Empty calls, busy calls and players waiting on other floors are excluded. Repeat trips by the same player count each time.
+
+The plugin checkpoints `plugins/SimpleLift/usage.stats` about once a minute and on normal shutdown. An abrupt stop can lose activity since the last checkpoint. Include this file in backups and exclude it when cloning a server that should start at zero.
+
+### Distribution metrics (bStats)
+
+Registered builds use the official bStats Bukkit SDK for reporting server counts, concurrent online players across participating servers, and plugin and server version distributions. The player count includes everyone online. Public charts show aggregates. Ride and boarding counts stay on each server and are available with `/lift stats`.
+
+To opt out server-wide, set `enabled: false` in `plugins/bStats/config.yml` and restart the server normally. SimpleLift uses the shared setting through the official SDK.
+
+SimpleLift 0.4.0 reports to the Bukkit project `playcity-simplelift` (ID `35850`, owner `tdb`). [Public dashboard](https://bstats.org/plugin/bukkit/playcity-simplelift/35850)
 
 ## Configuration
 
@@ -270,10 +286,9 @@ in-game listening checks; the runtime matrix below covers the earlier build.
 
 Established from the source, not from intent:
 
-- **Files written:** exactly one — `plugins/SimpleLift/config.yml`, created on first start from a legacy import or from the bundled defaults. Nothing else is written to disk.
+- The plugin stores configuration in `plugins/SimpleLift/config.yml` and cumulative ride and boarding counts in `usage.stats` alongside it.
 - **Persistent lift data:** none. There is no lift registry, player data file, or cache. Lift geometry is re-scanned from world blocks on every interaction, and the only persisted lift state is the text on the signs, which lives in the world save.
-- **Databases:** none, local or remote. There is no JDBC, SQLite, or MySQL code and no database configuration.
-- **Network:** none. The plugin contains no HTTP, socket, or `java.net` usage, no update checker, and no metrics or telemetry reporting. The Maven repositories in `build.gradle.kts` are used only when building from source.
+- Registered builds submit standard bStats metrics according to the server-wide setting.
 - **Automatic dependency downloads:** none. The server API is a compile-only dependency and nothing is fetched at runtime.
 - **Client software:** none required. There is no resource pack, mod, or plugin message channel. The action bar, chat messages, and sounds all use standard server-side APIs, and an action bar failure is caught and ignored rather than breaking the ride.
 - **Threads:** all lift scanning and ride work runs on the server thread; a scan attempted off the main thread is rejected outright.
@@ -304,6 +319,8 @@ The 0.3.1-SNAPSHOT build passed 42 of 42 unit tests against the Spigot
 `1.13.2-R0.1-SNAPSHOT` API on JDK 21 and the Paper `26.2.build.112-stable` API
 on JDK 25, both targeting Java 8 bytecode. The runtime matrix above records
 0.3.0-SNAPSHOT; it does not verify the new arrival chimes in game.
+
+See the [0.4.0 compatibility report](docs/compatibility.md) for build and runtime checks.
 
 The 0.3.3-SNAPSHOT build, including the opt-in hotel chime, passed 47 of 47 unit tests in a clean
 Spigot 1.13.2 API build. A separate clean build against Paper
@@ -366,12 +383,12 @@ Cross-compile and test against the Paper 26.3 API with JDK 25:
 .\gradlew.bat clean test --console=plain `
   '-PapiGroup=io.papermc.paper' `
   '-PapiArtifact=paper-api' `
-  '-PapiVersion=26.3.build.218-stable' `
+  '-PapiVersion=26.3.build.273-stable' `
   '-PjavaToolchainVersion=25' `
   '-PjavaRelease=8'
 ```
 
-The build produces `SimpleLift-0.3.3-SNAPSHOT.jar` together with a sources JAR.
+The build produces `SimpleLift-0.4.0.jar` together with a sources JAR.
 
 ## License
 

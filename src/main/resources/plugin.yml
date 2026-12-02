@@ -9,7 +9,7 @@ provides: [Lift, LiftReloaded]
 commands:
   lift:
     description: Reloads or inspects SimpleLift.
-    usage: /<command> [reload|info]
+    usage: /<command> [reload|info|stats]
     aliases: [simplelift]
     permission: lift
     permission-message: You do not have permission to use lifts.
@@ -23,4 +23,7 @@ permissions:
     default: true
   lift.reload:
     description: Allows reloading the SimpleLift configuration.
+    default: op
+  lift.stats:
+    description: Allows viewing cumulative server usage.
     default: op

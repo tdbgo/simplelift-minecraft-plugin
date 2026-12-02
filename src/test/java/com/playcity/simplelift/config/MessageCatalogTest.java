@@ -91,7 +91,8 @@ class MessageCatalogTest {
             for (String key : en.keySet()) {
                 assertFalse(localized.get(key).trim().isEmpty(), language + ": " + key);
                 for (String placeholder : Arrays.asList(
-                        "{floor}", "{name}", "{index}", "{total}", "{version}", "{error}", "{max}")) {
+                        "{floor}", "{name}", "{index}", "{total}", "{version}", "{error}", "{max}",
+                        "{rides}", "{boardings}")) {
                     assertEquals(en.get(key).contains(placeholder), localized.get(key).contains(placeholder),
                             language + ": " + key + placeholder);
                 }

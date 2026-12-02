@@ -2,10 +2,11 @@ import org.gradle.api.attributes.java.TargetJvmVersion
 
 plugins {
     java
+    id("com.gradleup.shadow") version "8.3.10"
 }
 
 group = "com.playcity"
-version = "0.3.3-SNAPSHOT"
+version = "0.4.0"
 
 val apiGroup: String by project
 val apiArtifact: String by project
@@ -36,6 +37,7 @@ configurations.configureEach {
 }
 
 dependencies {
+    implementation("org.bstats:bstats-bukkit:3.2.1")
     compileOnly("$apiGroup:$apiArtifact:$apiVersion")
 
     testImplementation(platform("org.junit:junit-bom:5.13.4"))
@@ -60,6 +62,13 @@ tasks.processResources {
 }
 
 tasks.jar {
+    dependsOn(tasks.shadowJar)
+    enabled = false
+}
+
+tasks.shadowJar {
+    archiveClassifier.set("")
+    relocate("org.bstats", "com.playcity.simplelift.lib.bstats")
     archiveBaseName.set("SimpleLift")
     from("LICENSE", "THIRD_PARTY_NOTICES.md")
     manifest {
@@ -76,5 +85,7 @@ tasks.named<Jar>("sourcesJar") {
 }
 
 tasks.test {
+    inputs.file(tasks.shadowJar.flatMap { it.archiveFile })
+    systemProperty("simplelift.test.jar", tasks.shadowJar.get().archiveFile.get().asFile.absolutePath)
     useJUnitPlatform()
 }

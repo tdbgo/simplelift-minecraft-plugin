@@ -121,6 +121,10 @@ final class ActiveRide {
         }
     }
 
+    int playerPassengerCount() {
+        return (int) passengers.values().stream().filter(Player.class::isInstance).count();
+    }
+
     LiftStructure structure() {
         return structure;
     }

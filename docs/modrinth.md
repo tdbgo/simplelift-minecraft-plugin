@@ -54,7 +54,7 @@ Holding an item lets you cycle destinations by clicking the sign instead. Busy s
 
 Change materials, speed, height and footprint limits, or enable redstone calls in `plugins/SimpleLift/config.yml`.
 
-**In 0.3.3-SNAPSHOT:**
+**Chimes and language settings**
 
 - **Button chimes:** a two-note `warm` bell for wooden buttons and a three-note `crystal` chime for stone buttons. Assign profiles by vanilla button tag or exact material; unmatched buttons use the default. Sounds use built-in Minecraft instruments. `soundVolume` controls the overall level; explicit existing profile assignments are preserved.
 - **Hotel chime:** opt into a low, descending three-note `hotel` chime through a material, tag, or default assignment. For example, set `arrivalChimes.materials.OAK_BUTTON: hotel` to apply it to oak buttons. Existing defaults are preserved.
@@ -68,21 +68,30 @@ Stop the server and back up the world and plugins. Remove any Lift/LiftReloaded 
 
 Targets **Minecraft 1.13–26.3** on Bukkit, Spigot, Paper, and Purpur. Use the Java version required by your server. **Folia is unsupported.**
 
-Runtime checks covered Paper 1.13.2, 1.16.5, 1.20.6, 1.21.8, and 26.2 on 0.3.0-SNAPSHOT. Other versions/server families are not individually verified. The 0.3.3-SNAPSHOT source passed clean builds and all 47 tests against both Spigot 1.13.2 and Paper 26.3 build 218. The existing 0.3.3-26.3-beta.2 JAR enabled normally on Paper 26.3 build 157; its executable classes and resources match this release, with differences limited to version metadata. This confirms startup only; full ride scenarios and in-game listening checks remain pending on 26.3.
+SimpleLift 0.4.0 passed 51 tests on both the Spigot 1.13.2 and Paper 26.3 APIs. The distribution started on Paper 26.3 build 273 and read existing ride counts. Earlier 0.3.0-SNAPSHOT runtime checks covered Paper 1.13.2, 1.16.5, 1.20.6, 1.21.8 and 26.2.
 
 ### Good to know
 
-- Permissions: `lift` and `lift.change` default to everyone; `lift.reload` to operators.
-- No telemetry, external connections, or runtime downloads. Configuration stays in the plugin folder; lift blocks and signs stay in the world save.
+- Permissions: `lift` and `lift.change` default to everyone; `lift.reload` and `lift.stats` to operators.
+- Use `/lift stats` for local ride and boarding counts. The official bStats SDK honors the server-wide opt-out. [Distribution metrics](https://bstats.org/plugin/bukkit/playcity-simplelift/35850)
 - NoteBlockAPI `.nbs` music is not implemented. A crash during travel can leave temporarily removed floor blocks unrestored; keep backups.
 
 [Guide](https://github.com/tdbgo/simplelift-minecraft-plugin#readme) · [한국어](https://github.com/tdbgo/simplelift-minecraft-plugin/blob/main/README.ko.md) · [Issues](https://github.com/tdbgo/simplelift-minecraft-plugin/issues)
 
 Includes code adapted from [LiftReloaded](https://github.com/kikelkik/LiftReloaded) by kikelkik, the successor to [Lift](https://github.com/croxis/Lift) by croxis. Reworked and extended for SimpleLift. Licensed under GPL-3.0-only.
 
-[0.3.3-SNAPSHOT source and build instructions (ZIP)](https://cdn.modrinth.com/data/JLI7cKt8/versions/A7Rt012X/SimpleLift-0.3.3-SNAPSHOT-source.zip)
+[0.4.0 source and build instructions (ZIP)](https://cdn.modrinth.com/data/JLI7cKt8/versions/gTNSneau/SimpleLift-0.4.0-source.zip)
 
-## Version
+## Published 0.4.0 release notes
+
+[SimpleLift 0.4.0 on Modrinth](https://modrinth.com/plugin/simplelift/version/gTNSneau)
+
+- Use `/lift stats` to see this server's cumulative departures and player boardings. The command requires `lift.stats`, granted to operators by default. Two players travelling together count as one departure and two boardings.
+- The official bStats SDK reports aggregate server counts, concurrent players and version distributions. Ride counters stay on the server. To opt out of bStats, set `enabled: false` in `plugins/bStats/config.yml` and restart. [Public dashboard](https://bstats.org/plugin/bukkit/playcity-simplelift/35850)
+- Updated `/lift info` in all 30 languages to show the Minecraft 1.13–26.3 target range.
+- Validated on the Spigot 1.13.2 and Paper 26.3 APIs (51 tests each) with a runtime check on Paper 26.3 build 273.
+
+## Published 0.3.3-SNAPSHOT version
 
 | Field | Value |
 |---|---|

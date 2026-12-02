@@ -97,7 +97,7 @@ Minecraft 1.12 이하에서는 `api-version: '1.13'`이 거부되어 플러그�
 
 1. 서버를 종료하고 월드와 `plugins` 폴더를 백업합니다.
 2. 기존 Lift 또는 LiftReloaded JAR이 있으면 제거합니다. SimpleLift와 함께 실행하지 마십시오.
-3. `SimpleLift-0.3.3-SNAPSHOT.jar`를 `plugins`에 넣습니다.
+3. `SimpleLift-0.4.0.jar`를 `plugins`에 넣습니다.
 4. 서버를 정상적으로 시작하고 콘솔을 확인합니다. `SimpleLift <버전> enabled on <서버 버전>`이 기록되며, 기존 설정을 가져왔다면 그 경로도 함께 남습니다.
 5. `/lift info`를 실행하고 기존 승강기를 타 봅니다.
 
@@ -137,16 +137,32 @@ Minecraft 1.12 이하에서는 `api-version: '1.13'`이 거부되어 플러그�
 |---|---|---|
 | `/lift` 또는 `/lift info` | 플러그인 버전과 지원 범위를 출력 | `lift` |
 | `/lift reload` | `config.yml`을 검증하고 다시 읽음 | `lift.reload` |
+| `/lift stats` | 서버의 누적 운행 횟수와 플레이어 탑승 횟수 조회 | `lift.stats` |
 
-`/simplelift`는 `/lift`의 별칭입니다. 두 하위 명령 모두 탭 완성을 지원하며 `reload`는 `lift.reload` 권한이 있는 사용자에게만 제안됩니다.
+`/simplelift`는 `/lift`의 별칭입니다. 탭 완성에는 실행 권한이 있는 명령만 표시됩니다.
 
 | 권한 | 허용 범위 | 기본값 |
 |---|---|---|
 | `lift` | 승강기 탑승과 기본 명령 사용 | 모두 |
 | `lift.change` | 제어 표지판의 목적지 변경 | 모두 |
 | `lift.reload` | 설정 다시 읽기 | 운영자 |
+| `lift.stats` | 서버 이용 통계 조회 | 운영자 |
 
 `/lift reload`는 서버를 망가진 상태로 두지 않습니다. 새 파일이 검증을 통과하지 못하면 실행자에게 오류를 알리고 로그에 남긴 뒤 이전 설정을 그대로 유지합니다. 재로드에 성공하면 열려 있던 층 선택이 모두 종료되고, 이미 진행 중인 운행은 시작할 때의 설정으로 끝까지 진행됩니다.
+
+## 서버별 이용 통계
+
+운영자는 `/lift stats`로 현재 서버의 누적 운행 횟수와 플레이어 탑승 횟수를 확인할 수 있습니다. 두 사람이 같이 출발하면 운행 1회·탑승 2회, 몹만 출발하면 운행 1회·탑승 0회입니다. 빈 호출, 운행 중 거절된 호출, 다른 층에서 기다리는 사람은 집계에서 제외합니다. 같은 사람이 다시 타면 탑승 횟수가 한 번 더 늘어납니다.
+
+`plugins/SimpleLift/usage.stats`는 약 1분마다, 그리고 정상 종료 시 저장됩니다. 강제 종료하면 마지막 저장 이후의 이용량은 유실될 수 있습니다. 이 파일을 백업에 포함하고 새 서버를 복제할 때는 원본의 누적값이 따라가지 않도록 제외하십시오.
+
+### 배포 후 사용 통계 (bStats)
+
+등록된 배포판은 공식 bStats Bukkit SDK로 보고에 참여한 서버 수, 해당 서버들의 동시 접속자 수, 플러그인 및 서버 버전 분포를 집계합니다. 접속자 수에는 승강기를 타지 않은 플레이어도 포함됩니다. 개별 서버 이름과 플레이어별 이용 이력은 공개 통계에 표시되지 않습니다. 운행·탑승 횟수는 각 서버에서 `/lift stats`로 확인합니다.
+
+서버 전체에서 참여를 중지하려면 `plugins/bStats/config.yml`의 `enabled`를 `false`로 설정하고 서버를 정상 재시작하십시오. SimpleLift는 공식 SDK가 읽는 공통 설정을 따릅니다.
+
+SimpleLift 0.4.0은 `tdb` 소유의 Bukkit 프로젝트 `playcity-simplelift`(ID `35850`)에 보고합니다. [공식 대시보드](https://bstats.org/plugin/bukkit/playcity-simplelift/35850)
 
 ## 설정
 
@@ -266,10 +282,9 @@ SimpleLift용으로 직접 구성한 짧은 음형을 Minecraft 내장 노트 �
 
 의도가 아니라 소스에서 확인한 사실입니다.
 
-- **기록하는 파일:** `plugins/SimpleLift/config.yml` 하나뿐이며, 첫 실행 시 기존 설정을 가져오거나 내장 기본값으로 생성합니다. 그 밖에 디스크에 쓰는 것은 없습니다.
+- 설정은 `plugins/SimpleLift/config.yml`, 누적 운행·탑승 횟수는 같은 폴더의 `usage.stats`에 저장합니다.
 - **승강기 영구 데이터:** 없습니다. 승강기 목록, 플레이어 데이터 파일, 캐시가 없습니다. 승강기 구조는 조작할 때마다 월드 블록에서 다시 읽으며, 유일하게 남는 상태는 월드 세이브에 저장되는 표지판 문구입니다.
-- **데이터베이스:** 로컬·원격 모두 사용하지 않습니다. JDBC, SQLite, MySQL 코드가 없고 관련 설정도 없습니다.
-- **네트워크:** 사용하지 않습니다. HTTP, 소켓, `java.net` 사용이 없고 업데이트 확인이나 통계·텔레메트리 전송도 없습니다. `build.gradle.kts`의 Maven 저장소는 소스를 빌드할 때만 쓰입니다.
+- bStats 전송은 전용 ID를 포함한 배포판에서 서버의 공통 참여 설정을 따릅니다.
 - **의존성 자동 다운로드:** 없습니다. 서버 API는 컴파일 전용 의존성이며 런타임에 내려받는 것이 없습니다.
 - **클라이언트 소프트웨어:** 필요 없습니다. 리소스 팩, 모드, 플러그인 메시지 채널을 쓰지 않습니다. 액션바, 채팅, 효과음 모두 표준 서버 API를 사용하며 액션바 전송이 실패해도 운행에 영향을 주지 않고 무시됩니다.
 - **스레드:** 모든 탐색과 운행 처리는 서버 스레드에서 실행되며, 메인 스레드 밖에서 시도한 탐색은 즉시 거부됩니다.
@@ -300,6 +315,8 @@ SimpleLift용으로 직접 구성한 짧은 음형을 Minecraft 내장 노트 �
 Paper `26.2.build.112-stable` API로 각각 Java 8 바이트코드를 대상으로 빌드했고,
 두 구성 모두 단위 테스트 42개 중 42개가 통과했습니다. 위 런타임 표는
 0.3.0-SNAPSHOT 기록이며 새 도착음의 게임 내 검증 결과는 아닙니다.
+
+0.4.0의 빌드 및 서버 검증 결과는 [버전별 검증 결과](docs/compatibility.ko.md)에서 확인할 수 있습니다.
 
 선택형 hotel 도착음을 포함한 0.3.3-SNAPSHOT은 Spigot 1.13.2 API를 대상으로
 클린 빌드해 단위 테스트 47개 중 47개가 통과했습니다. JDK 25에서 Paper
@@ -362,12 +379,12 @@ JDK 25에서 Paper 26.3 API로 교차 컴파일과 테스트:
 .\gradlew.bat clean test --console=plain `
   '-PapiGroup=io.papermc.paper' `
   '-PapiArtifact=paper-api' `
-  '-PapiVersion=26.3.build.218-stable' `
+  '-PapiVersion=26.3.build.273-stable' `
   '-PjavaToolchainVersion=25' `
   '-PjavaRelease=8'
 ```
 
-빌드 결과로 `SimpleLift-0.3.3-SNAPSHOT.jar`와 소스 JAR이 생성됩니다.
+빌드 결과로 `SimpleLift-0.4.0.jar`와 소스 JAR이 생성됩니다.
 
 ## 라이선스
 

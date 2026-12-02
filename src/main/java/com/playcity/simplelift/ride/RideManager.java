@@ -11,6 +11,7 @@ import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.IntConsumer;
 import org.bukkit.Chunk;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -23,11 +24,17 @@ public final class RideManager {
 
     private final JavaPlugin plugin;
     private final ArrivalChimes chimes;
+    private final IntConsumer onDeparture;
     private final Set<ActiveRide> activeRides = new LinkedHashSet<>();
     private final Map<UUID, Location> pendingSafeTeleports = new LinkedHashMap<>();
 
     public RideManager(JavaPlugin plugin) {
+        this(plugin, players -> { });
+    }
+
+    public RideManager(JavaPlugin plugin, IntConsumer onDeparture) {
         this.plugin = plugin;
+        this.onDeparture = onDeparture;
         this.chimes = new ArrivalChimes(plugin);
     }
 
@@ -46,6 +53,7 @@ public final class RideManager {
             return false;
         }
         activeRides.add(ride);
+        onDeparture.accept(ride.playerPassengerCount());
         return true;
     }
 

@@ -13,7 +13,7 @@ import org.bukkit.command.TabExecutor;
 public final class LiftCommand implements TabExecutor {
 
     private static final List<String> SUBCOMMANDS = Collections.unmodifiableList(
-            Arrays.asList("info", "reload"));
+            Arrays.asList("info", "reload", "stats"));
     private final SimpleLiftPlugin plugin;
 
     public LiftCommand(SimpleLiftPlugin plugin) {
@@ -35,6 +35,14 @@ public final class LiftCommand implements TabExecutor {
             plugin.reloadSettings(sender);
             return true;
         }
+        if (args.length == 1 && args[0].equalsIgnoreCase("stats")) {
+            if (sender.hasPermission("lift.stats")) {
+                plugin.showStatistics(sender);
+            } else {
+                sender.sendMessage(plugin.settings().messages().noPermission());
+            }
+            return true;
+        }
         return false;
     }
 
@@ -47,7 +55,7 @@ public final class LiftCommand implements TabExecutor {
         List<String> result = new ArrayList<String>();
         for (String value : SUBCOMMANDS) {
             if (value.startsWith(prefix)
-                    && (!value.equals("reload") || sender.hasPermission("lift.reload"))) {
+                    && (value.equals("info") || sender.hasPermission("lift." + value))) {
                 result.add(value);
             }
         }
