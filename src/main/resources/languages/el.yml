@@ -15,7 +15,7 @@ timeout: "&7Τηλεμεταφερθήκατε στον προορισμό λό�
 busy: "&cΑυτός ο ανελκυστήρας ήδη κινείται."
 noPermission: "&cΔεν έχετε άδεια."
 internalError: "&cΠαρουσιάστηκε εσωτερικό σφάλμα κατά την επεξεργασία αυτού του ανελκυστήρα."
-commandInfo: "SimpleLift {version} - Minecraft 1.13-26.3, συμβατό με Lift/LiftReloaded"
+commandInfo: "SimpleLift {version} - Minecraft {minecraftRange}, συμβατό με Lift/LiftReloaded"
 reloadSucceeded: "Η ρύθμιση του SimpleLift επαναφορτώθηκε."
 reloadFailed: "Η ρύθμιση του SimpleLift δεν επαναφορτώθηκε: {error}"
 footprintExceeded: "Το αποτύπωμα του ανελκυστήρα υπερβαίνει το maxLiftArea ({max})."

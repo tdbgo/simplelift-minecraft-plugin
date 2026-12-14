@@ -8,7 +8,7 @@ SimpleLift는 Bukkit 계열 마인크래프트 서버용 승강기 플러그인�
 
 승강기는 건축물 그 자체입니다. 최하층의 base 블록, 같은 열 위쪽 각 층의 floor 블록, 각 층의 버튼과 그 위 벽 표지판이 승강기를 정의합니다. 승강기 데이터베이스도 등록 명령어도 없습니다. 운행할 때마다 월드에서 구조를 다시 읽으므로 floor 블록을 부수거나 표지판을 옮기면 즉시 반영됩니다.
 
-실질적인 장점은 이 설계에서 나옵니다. 승강기 정의를 별도 목록이 아니라 월드에 두므로 월드 복사나 롤백 때 데이터베이스를 맞출 필요가 없습니다. Lift나 LiftReloaded에서 옮겨올 때도 구조 변환 없이 첫 실행 시 설정 파일만 자동으로 가져옵니다. Java 8 바이트코드 JAR 하나로 Minecraft 1.13부터 26.3까지를 대상으로 합니다.
+실질적인 장점은 이 설계에서 나옵니다. 승강기 정의를 별도 목록이 아니라 월드에 두므로 월드 복사나 롤백 때 데이터베이스를 맞출 필요가 없습니다. Lift나 LiftReloaded에서 옮겨올 때도 구조 변환 없이 첫 실행 시 설정 파일만 자동으로 가져옵니다. Java 8 바이트코드 JAR 하나로 Minecraft 1.13부터 26.4까지를 대상으로 합니다.
 
 한 번의 운행은 출발 층에 서 있던 모두를 함께 태우고, 승강기가 지나가는 층에서 기다리는 대상은 제자리에 붙잡아 보호하며, 임시로 치운 블록과 변경한 엔티티 속성을 운행이 끝날 때 모두 되돌립니다.
 
@@ -86,7 +86,7 @@ floor       base 블록(최하층) 또는 floor 블록(그 위 모든 층)
 
 | 항목 | 요구 사항 |
 |---|---|
-| 서버 | Bukkit, Spigot, Paper, Purpur 계열, Minecraft 1.13부터 26.3 (`api-version: '1.13'`) |
+| 서버 | Bukkit, Spigot, Paper, Purpur 계열, Minecraft 1.13부터 26.4 (`api-version: '1.13'`) |
 | Java | 서버 버전이 요구하는 버전. JAR 자체는 Java 8 바이트코드라 별도 하한을 더하지 않습니다 |
 | 다른 플러그인 | 없음. 런타임에 내려받는 것도 없습니다 |
 | Folia | 미지원. Folia를 감지하면 스스로 비활성화합니다 |
@@ -97,7 +97,7 @@ Minecraft 1.12 이하에서는 `api-version: '1.13'`이 거부되어 플러그�
 
 1. 서버를 종료하고 월드와 `plugins` 폴더를 백업합니다.
 2. 기존 Lift 또는 LiftReloaded JAR이 있으면 제거합니다. SimpleLift와 함께 실행하지 마십시오.
-3. `SimpleLift-0.4.0.jar`를 `plugins`에 넣습니다.
+3. `SimpleLift-0.4.1.jar`를 `plugins`에 넣습니다.
 4. 서버를 정상적으로 시작하고 콘솔을 확인합니다. `SimpleLift <버전> enabled on <서버 버전>`이 기록되며, 기존 설정을 가져왔다면 그 경로도 함께 남습니다.
 5. `/lift info`를 실행하고 기존 승강기를 타 봅니다.
 
@@ -162,7 +162,7 @@ Minecraft 1.12 이하에서는 `api-version: '1.13'`이 거부되어 플러그�
 
 서버 전체에서 참여를 중지하려면 `plugins/bStats/config.yml`의 `enabled`를 `false`로 설정하고 서버를 정상 재시작하십시오. SimpleLift는 공식 SDK가 읽는 공통 설정을 따릅니다.
 
-SimpleLift 0.4.0은 `tdb` 소유의 Bukkit 프로젝트 `playcity-simplelift`(ID `35850`)에 보고합니다. [공식 대시보드](https://bstats.org/plugin/bukkit/playcity-simplelift/35850)
+SimpleLift 0.4.1은 `tdb` 소유의 Bukkit 프로젝트 `playcity-simplelift`(ID `35850`)에 보고합니다. [공식 대시보드](https://bstats.org/plugin/bukkit/playcity-simplelift/35850)
 
 ## 설정
 
@@ -275,8 +275,7 @@ arrivalChimes:
 SimpleLift용으로 직접 구성한 짧은 음형을 Minecraft 내장 노트 블록 악기로
 재생합니다. 녹음·게임 음원 추출물·음원 다운로드·리소스팩을 배포하지 않습니다.
 음형은 프로젝트의 GPL-3.0 소스에 포함되고 게임 음원은 클라이언트가 제공합니다.
-클릭음과 이동음은 기존과 같습니다. 새 음색의 게임 내 청음은 아직 필요하며,
-아래 런타임 검증 표는 이전 빌드의 결과입니다.
+클릭음과 이동음은 기존과 같습니다. 새 음색의 게임 내 청음은 아직 필요합니다.
 
 ### 저장, 네트워크, 클라이언트 동작
 
@@ -301,32 +300,15 @@ SimpleLift용으로 직접 구성한 짧은 음형을 Minecraft 내장 노트 �
 
 ## 호환성과 제한 사항
 
-[호환성 보고서](docs/compatibility.ko.md)에 기록된 런타임 검증 결과입니다.
+SimpleLift 0.4.1은 Spigot 1.13.2와 Paper 26.4 API에서 각각 테스트 52개를 모두 통과했습니다. Paper 26.4 빌드 67은 알파 버전입니다. [호환성 보고서](docs/compatibility.ko.md)에 버전별 검증 범위를 정리했습니다.
 
-| 서버 | Java | 결과 |
+| 서버 | SimpleLift | 검증 결과 |
 |---|---|---|
-| Paper 1.13.2 빌드 657 | Temurin 11.0.32 | 런타임 시나리오 38/38 |
-| Paper 1.16.5 빌드 794 | Temurin 17.0.17, 시험용 버전 검사 우회 | 런타임 시나리오 38/38 |
-| Paper 1.20.6 빌드 151 | Temurin 21.0.9 | 런타임 시나리오 38/38 |
-| Paper 1.21.8 빌드 60 | Temurin 21.0.9 | 런타임 시나리오 38/38 |
-| Paper 26.2 빌드 112 | Temurin 25.0.4 | 런타임 시나리오 38/38 |
+| Paper 26.4 빌드 67 (알파) | 0.4.1 | 레드스톤 호출, 갑옷 거치대 왕복, 바닥 복구, 언어 변경, 재시작 후 통계 유지 |
+| Paper 26.3 빌드 273 | 0.4.0 | 빈 호출, 갑옷 거치대 운행, 재시작 후 통계 유지 |
+| Paper 1.13.2, 1.16.5, 1.20.6, 1.21.8, 26.2 | 0.3.0-SNAPSHOT | 버전별 런타임 시나리오 38/38 |
 
-0.3.1-SNAPSHOT은 JDK 21의 Spigot `1.13.2-R0.1-SNAPSHOT` API와 JDK 25의
-Paper `26.2.build.112-stable` API로 각각 Java 8 바이트코드를 대상으로 빌드했고,
-두 구성 모두 단위 테스트 42개 중 42개가 통과했습니다. 위 런타임 표는
-0.3.0-SNAPSHOT 기록이며 새 도착음의 게임 내 검증 결과는 아닙니다.
-
-0.4.0의 빌드 및 서버 검증 결과는 [버전별 검증 결과](docs/compatibility.ko.md)에서 확인할 수 있습니다.
-
-선택형 hotel 도착음을 포함한 0.3.3-SNAPSHOT은 Spigot 1.13.2 API를 대상으로
-클린 빌드해 단위 테스트 47개 중 47개가 통과했습니다. JDK 25에서 Paper
-`26.3.build.218-stable` API로 별도 클린 빌드한 결과도 47개 모두 통과했습니다.
-기존 `0.3.3-26.3-beta.2` JAR이 Paper 26.3 빌드 157에서 정상 활성화된 기록을
-확인했습니다. 이 JAR의 실행 클래스와 리소스는 게시된 0.3.3-SNAPSHOT과 같고
-버전 메타데이터만 다릅니다. 이는 시작 확인이며 전체 운행 시나리오나 클라이언트
-음향 검증을 뜻하지 않습니다. 게임 내 청음 확인은 남아 있습니다.
-
-지원 대상으로 삼지만 개별 런타임 검증은 하지 않은 범위는 1.13부터 26.3까지의 나머지 Minecraft 릴리스와 Bukkit, Spigot, Purpur 계열 서버입니다. 배포 JAR은 1.13.2 API로 컴파일하고 NMS나 서버 내부 클래스를 쓰지 않으며, 버전 사이에 달라진 소수의 API(`World#getMinHeight`, 플러그인 청크 티켓, 청크 언로드 취소)는 리플렉션으로 접근합니다. 검증하지 않은 버전은 확인된 것이 아니라 동작이 예상되는 범위로 보십시오.
+지원 대상으로 삼지만 개별 런타임 검증은 하지 않은 범위는 1.13부터 26.4까지의 나머지 Minecraft 릴리스와 Bukkit, Spigot, Purpur 계열 서버입니다. 배포 JAR은 1.13.2 API로 컴파일하고 NMS나 서버 내부 클래스를 쓰지 않으며, 버전 사이에 달라진 소수의 API(`World#getMinHeight`, 플러그인 청크 티켓, 청크 언로드 취소)는 리플렉션으로 접근합니다. 검증하지 않은 버전은 확인된 것이 아니라 동작이 예상되는 범위로 보십시오.
 
 알려진 제한 사항입니다.
 
@@ -373,18 +355,18 @@ Paper `26.2.build.112-stable` API로 각각 Java 8 바이트코드를 대상으�
 .\gradlew.bat clean build --console=plain
 ```
 
-JDK 25에서 Paper 26.3 API로 교차 컴파일과 테스트:
+JDK 25에서 Paper 26.4 API로 교차 컴파일과 테스트:
 
 ```powershell
 .\gradlew.bat clean test --console=plain `
   '-PapiGroup=io.papermc.paper' `
   '-PapiArtifact=paper-api' `
-  '-PapiVersion=26.3.build.273-stable' `
+  '-PapiVersion=26.4.build.67-alpha' `
   '-PjavaToolchainVersion=25' `
   '-PjavaRelease=8'
 ```
 
-빌드 결과로 `SimpleLift-0.4.0.jar`와 소스 JAR이 생성됩니다.
+교차 검증 후 배포용 JAR을 만들 때는 위의 기본 `clean build` 명령을 다시 실행하십시오. `build/libs`에 `SimpleLift-0.4.1.jar`와 소스 JAR이 생성됩니다.
 
 ## 라이선스
 

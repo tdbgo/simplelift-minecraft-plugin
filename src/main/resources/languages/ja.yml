@@ -15,7 +15,7 @@ timeout: "&7タイムアウトしたため、目的地へテレポートしま�
 busy: "&cこのエレベーターはすでに動いています。"
 noPermission: "&c権限がありません。"
 internalError: "&cこのエレベーターの処理中に内部エラーが発生しました。"
-commandInfo: "SimpleLift {version} - Minecraft 1.13-26.3、Lift/LiftReloaded 互換"
+commandInfo: "SimpleLift {version} - Minecraft {minecraftRange}、Lift/LiftReloaded 互換"
 reloadSucceeded: "SimpleLift の設定を再読み込みしました。"
 reloadFailed: "SimpleLift の設定を再読み込みできませんでした: {error}"
 footprintExceeded: "エレベーターの面積が maxLiftArea ({max}) を超えています。"

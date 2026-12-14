@@ -6,7 +6,8 @@ plugins {
 }
 
 group = "com.playcity"
-version = "0.4.0"
+version = "0.4.1"
+val minecraftRange = "1.13-26.4"
 
 val apiGroup: String by project
 val apiArtifact: String by project
@@ -56,8 +57,13 @@ tasks.withType<JavaCompile>().configureEach {
 
 tasks.processResources {
     filteringCharset = "UTF-8"
+    inputs.property("pluginVersion", project.version)
+    inputs.property("minecraftRange", minecraftRange)
     filesMatching("plugin.yml") {
         expand("version" to project.version)
+    }
+    filesMatching("languages/*.yml") {
+        filter { line -> line.replace("{minecraftRange}", minecraftRange) }
     }
 }
 

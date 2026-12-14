@@ -15,7 +15,7 @@ timeout: "&7Вы были телепортированы к месту назн�
 busy: "&cЭтот лифт уже движется."
 noPermission: "&cУ вас нет разрешения."
 internalError: "&cПри обработке этого лифта произошла внутренняя ошибка."
-commandInfo: "SimpleLift {version} - Minecraft 1.13-26.3, совместим с Lift/LiftReloaded"
+commandInfo: "SimpleLift {version} - Minecraft {minecraftRange}, совместим с Lift/LiftReloaded"
 reloadSucceeded: "Конфигурация SimpleLift перезагружена."
 reloadFailed: "Конфигурация SimpleLift не была перезагружена: {error}"
 footprintExceeded: "Площадь лифта превышает maxLiftArea ({max})."

@@ -2,6 +2,12 @@
 
 All notable changes to SimpleLift are recorded here. Versions follow the value in `build.gradle.kts`.
 
+## 0.4.1 — 2026-12-15
+
+- Extend the Minecraft compatibility target to 26.4. Keep the Spigot 1.13.2 compile baseline, Java 8 bytecode and existing configuration and statistics formats.
+- Generate the supported range in all 30 bundled `/lift info` translations from one build setting. Preserve custom messages.
+- Pass 52 tests on each of the Spigot 1.13.2 and Paper 26.4 build 67 (alpha) APIs. Verify a two-floor round trip and floor restoration on the same Paper build.
+
 ## 0.4.0 — 2026-12-02
 
 - Add persistent ride and player boarding counts and the operator command `/lift stats`.

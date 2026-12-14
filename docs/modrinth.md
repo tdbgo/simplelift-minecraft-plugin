@@ -9,7 +9,7 @@
 | Slug | simplelift |
 | Categories | Transportation, Utility, Game Mechanics |
 | Platforms | Bukkit, Spigot, Paper, Purpur; not Folia |
-| Target Minecraft versions | 1.13–26.3; see the testing caveat below |
+| Target Minecraft versions | 1.13–26.4 |
 | Environment | Server required; client unsupported |
 | License | GPL-3.0-only |
 | Source | https://github.com/tdbgo/simplelift-minecraft-plugin |
@@ -66,9 +66,9 @@ Apply edits with `/lift reload`. Invalid settings keep the previous configuratio
 
 Stop the server and back up the world and plugins. Remove any Lift/LiftReloaded JAR, put SimpleLift in `plugins`, and restart normally. Check `/lift info`. Do not use plugin hot-reload tools.
 
-Targets **Minecraft 1.13–26.3** on Bukkit, Spigot, Paper, and Purpur. Use the Java version required by your server. **Folia is unsupported.**
+Targets **Minecraft 1.13–26.4** on Bukkit, Spigot, Paper, and Purpur. Use the Java version required by your server. **Folia is unsupported.**
 
-SimpleLift 0.4.0 passed 51 tests on both the Spigot 1.13.2 and Paper 26.3 APIs. The distribution started on Paper 26.3 build 273 and read existing ride counts. Earlier 0.3.0-SNAPSHOT runtime checks covered Paper 1.13.2, 1.16.5, 1.20.6, 1.21.8 and 26.2.
+SimpleLift 0.4.1 passed 52 tests on each of the Spigot 1.13.2 and Paper 26.4 APIs. On Paper 26.4 build 67 (alpha), an armor stand rode up and down, the floor was restored and ride totals survived a restart. Real-client controls and sound still need in-game checks. See the [compatibility report](https://github.com/tdbgo/simplelift-minecraft-plugin/blob/main/docs/compatibility.md) for earlier results.
 
 ### Good to know
 
@@ -80,11 +80,17 @@ SimpleLift 0.4.0 passed 51 tests on both the Spigot 1.13.2 and Paper 26.3 APIs. 
 
 Includes code adapted from [LiftReloaded](https://github.com/kikelkik/LiftReloaded) by kikelkik, the successor to [Lift](https://github.com/croxis/Lift) by croxis. Reworked and extended for SimpleLift. Licensed under GPL-3.0-only.
 
-[0.4.0 source and build instructions (ZIP)](https://cdn.modrinth.com/data/JLI7cKt8/versions/gTNSneau/SimpleLift-0.4.0-source.zip)
+## 0.4.1 release notes
+
+- Extend the compatibility target to Minecraft 26.4 and update `/lift info` in all 30 bundled languages.
+- Keep the Java 8 bytecode baseline. Existing lift structures, configuration and ride counts require no conversion.
+- All 52 tests passed on both Spigot 1.13.2 and Paper 26.4 APIs. An isolated Paper 26.4 build 67 (alpha) server verified redstone calls, a round trip with an armor stand, floor restoration and saved counts after restart.
 
 ## Published 0.4.0 release notes
 
 [SimpleLift 0.4.0 on Modrinth](https://modrinth.com/plugin/simplelift/version/gTNSneau)
+
+[0.4.0 source and build instructions (ZIP)](https://cdn.modrinth.com/data/JLI7cKt8/versions/gTNSneau/SimpleLift-0.4.0-source.zip)
 
 - Use `/lift stats` to see this server's cumulative departures and player boardings. The command requires `lift.stats`, granted to operators by default. Two players travelling together count as one departure and two boardings.
 - The official bStats SDK reports aggregate server counts, concurrent players and version distributions. Ride counters stay on the server. To opt out of bStats, set `enabled: false` in `plugins/bStats/config.yml` and restart. [Public dashboard](https://bstats.org/plugin/bukkit/playcity-simplelift/35850)

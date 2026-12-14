@@ -81,6 +81,17 @@ class MessageCatalogTest {
         assertThrows(LiftConfigurationException.class, () -> MessageCatalog.load(config));
     }
 
+    @Test void commandInfoShowsSupportedRangeForEveryLocaleAndCustomFallback() {
+        for (String language : MessageCatalog.bundledLanguages()) {
+            String info = MessageCatalog.bundled(language).get("commandInfo");
+            assertTrue(info.contains("{version} - Minecraft 1.13-26.4"), language);
+        }
+        YamlConfiguration custom = config("custom");
+        assertTrue(ConfigLoader.parseMessages(custom).text("commandInfo").contains("1.13-26.4"));
+        custom.set("messages.commandInfo", "Lift {version}");
+        assertEquals("Lift {version}", ConfigLoader.parseMessages(custom).text("commandInfo"));
+    }
+
     @Test void bundledLanguagesHaveSameKeysAndPlaceholders() {
         Map<String, String> en = MessageCatalog.bundled("en");
         List<String> languages = new ArrayList<String>();

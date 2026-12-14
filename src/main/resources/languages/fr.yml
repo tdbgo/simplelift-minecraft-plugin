@@ -15,7 +15,7 @@ timeout: "&7Vous avez été téléporté à destination car le délai est écoul
 busy: "&cCet ascenseur est déjà en mouvement."
 noPermission: "&cVous n'avez pas la permission."
 internalError: "&cUne erreur interne est survenue lors du traitement de cet ascenseur."
-commandInfo: "SimpleLift {version} - Minecraft 1.13-26.3, compatible avec Lift/LiftReloaded"
+commandInfo: "SimpleLift {version} - Minecraft {minecraftRange}, compatible avec Lift/LiftReloaded"
 reloadSucceeded: "Configuration de SimpleLift rechargée."
 reloadFailed: "La configuration de SimpleLift n'a pas été rechargée : {error}"
 footprintExceeded: "L'emprise de l'ascenseur dépasse maxLiftArea ({max})."

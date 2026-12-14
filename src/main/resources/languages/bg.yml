@@ -15,7 +15,7 @@ timeout: "&7Телепортирани сте до дестинацията по
 busy: "&cТози асансьор вече се движи."
 noPermission: "&cНямате разрешение."
 internalError: "&cВъзникна вътрешна грешка при обработката на този асансьор."
-commandInfo: "SimpleLift {version} - Minecraft 1.13-26.3, съвместим с Lift/LiftReloaded"
+commandInfo: "SimpleLift {version} - Minecraft {minecraftRange}, съвместим с Lift/LiftReloaded"
 reloadSucceeded: "Конфигурацията на SimpleLift е презаредена."
 reloadFailed: "Конфигурацията на SimpleLift не е презаредена: {error}"
 footprintExceeded: "Площта на асансьора надвишава maxLiftArea ({max})."

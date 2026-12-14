@@ -2,9 +2,16 @@
 
 [한국어](compatibility.ko.md)
 
-SimpleLift 0.4.0 targets Minecraft 1.13 through 26.3 with one Java 8 bytecode JAR.
+SimpleLift 0.4.1 targets Minecraft 1.13 through 26.4 with one Java 8 bytecode JAR.
 
 The implementation uses the Spigot 1.13.2 API and a small compatibility layer. It does not use NMS or Minecraft implementation classes. Not every intermediate release was tested.
+
+## 0.4.1 validation
+
+- Clean builds passed all 52 tests on each of Spigot `1.13.2-R0.1-SNAPSHOT` (JDK 21) and Paper `26.4.build.67-alpha` (JDK 25). All classes in the distributable use Java 8 bytecode. All 30 bundled locales show `1.13-26.4` in `/lift info`.
+- The Spigot baseline JAR ran on an isolated Paper 26.4 build 67 server (alpha, Java 25.0.4.1). An empty redstone call counted zero rides. An armor stand travelled up from the stone button floor and back from the oak button floor. Both trips removed the glass floor during travel and restored it on arrival. The stand arrived at Y 87 and Y 81 respectively.
+- Checked the current and destination labels on the control sign and Korean command output after `/lift reload`. After a normal stop and restart, the floor and stand remained in place and `/lift stats` still showed two rides and zero player boardings.
+- The full 38-scenario suite and real-client input, display and audio checks remain unverified on 26.4.
 
 ## 0.4.0 validation
 

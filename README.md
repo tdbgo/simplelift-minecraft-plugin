@@ -8,7 +8,7 @@ SimpleLift is an elevator plugin for Bukkit-family Minecraft servers. It moves p
 
 The elevator is the build itself. A lift is defined by a base block at the lowest floor, a floor block in the same column at every higher floor, and a button with a wall sign above it on each floor. There is no lift database and no registration command: every ride re-reads the structure from the world, so breaking a floor block or moving a sign changes the lift immediately.
 
-That design is where the practical advantages come from. Lift definitions stay in the world instead of a separate registry, so world copies and rollbacks need no database synchronisation. Migration from Lift or LiftReloaded needs no structure conversion, only a config import that runs by itself on first start. One Java 8 bytecode JAR targets Minecraft 1.13 through 26.3.
+That design is where the practical advantages come from. Lift definitions stay in the world instead of a separate registry, so world copies and rollbacks need no database synchronisation. Migration from Lift or LiftReloaded needs no structure conversion, only a config import that runs by itself on first start. One Java 8 bytecode JAR targets Minecraft 1.13 through 26.4.
 
 Rides carry everyone standing on the departure floor at once, hold still anyone waiting on a floor the lift passes through, and restore every temporarily removed block and every changed entity property when the ride ends.
 
@@ -86,7 +86,7 @@ Not carried over: NoteBlockAPI `.nbs` playback is not implemented. Legacy `music
 
 | Item | Requirement |
 |---|---|
-| Server | Bukkit, Spigot, Paper, or Purpur-based, Minecraft 1.13 through 26.3 (`api-version: '1.13'`) |
+| Server | Bukkit, Spigot, Paper, or Purpur-based, Minecraft 1.13 through 26.4 (`api-version: '1.13'`) |
 | Java | Whatever the server release requires; the JAR is Java 8 bytecode and imposes no higher floor |
 | Other plugins | None. Nothing is downloaded at runtime |
 | Folia | Not supported; the plugin detects Folia and disables itself |
@@ -97,7 +97,7 @@ Minecraft 1.12 and older cannot load the plugin at all, because `api-version: '1
 
 1. Stop the server and back up the world and the `plugins` directory.
 2. Remove the old Lift or LiftReloaded JAR if one is present. Do not run them alongside SimpleLift.
-3. Copy `SimpleLift-0.4.0.jar` into `plugins`.
+3. Copy `SimpleLift-0.4.1.jar` into `plugins`.
 4. Start the server normally and read the console. SimpleLift logs `SimpleLift <version> enabled on <server version>`, and logs the imported legacy configuration path if it imported one.
 5. Run `/lift info` and ride an existing elevator.
 
@@ -162,7 +162,7 @@ Registered builds use the official bStats Bukkit SDK for reporting server counts
 
 To opt out server-wide, set `enabled: false` in `plugins/bStats/config.yml` and restart the server normally. SimpleLift uses the shared setting through the official SDK.
 
-SimpleLift 0.4.0 reports to the Bukkit project `playcity-simplelift` (ID `35850`, owner `tdb`). [Public dashboard](https://bstats.org/plugin/bukkit/playcity-simplelift/35850)
+SimpleLift 0.4.1 reports to the Bukkit project `playcity-simplelift` (ID `35850`, owner `tdb`). [Public dashboard](https://bstats.org/plugin/bukkit/playcity-simplelift/35850)
 
 ## Configuration
 
@@ -280,7 +280,7 @@ built-in note-block instruments. No recordings, extracted game audio, sound
 downloads, or resource pack are distributed. The arrangements are part of this
 project's GPL-3.0 source; Minecraft's sound assets remain supplied by the client.
 Click and movement sounds are unchanged. The new arrangements still need
-in-game listening checks; the runtime matrix below covers the earlier build.
+in-game listening checks.
 
 ### Storage, network, and client behaviour
 
@@ -305,32 +305,15 @@ Complete the [manual acceptance checklist](docs/manual-acceptance.md) on a dispo
 
 ## Compatibility and limitations
 
-Runtime-tested, from the [compatibility report](docs/compatibility.md):
+SimpleLift 0.4.1 passed all 52 tests on each of the Spigot 1.13.2 and Paper 26.4 APIs. Paper 26.4 build 67 is an alpha build. See the [compatibility report](docs/compatibility.md) for details.
 
-| Server | Java | Result |
+| Server | SimpleLift | Runtime checks |
 |---|---|---|
-| Paper 1.13.2 build 657 | Temurin 11.0.32 | 38/38 runtime scenarios |
-| Paper 1.16.5 build 794 | Temurin 17.0.17, version check overridden for the test | 38/38 runtime scenarios |
-| Paper 1.20.6 build 151 | Temurin 21.0.9 | 38/38 runtime scenarios |
-| Paper 1.21.8 build 60 | Temurin 21.0.9 | 38/38 runtime scenarios |
-| Paper 26.2 build 112 | Temurin 25.0.4 | 38/38 runtime scenarios |
+| Paper 26.4 build 67 (alpha) | 0.4.1 | Redstone calls, armor stand round trip, floor restoration, locale change and persisted totals after restart |
+| Paper 26.3 build 273 | 0.4.0 | Empty call, armor stand trip and persisted totals after restart |
+| Paper 1.13.2, 1.16.5, 1.20.6, 1.21.8 and 26.2 | 0.3.0-SNAPSHOT | 38/38 scenarios on each version |
 
-The 0.3.1-SNAPSHOT build passed 42 of 42 unit tests against the Spigot
-`1.13.2-R0.1-SNAPSHOT` API on JDK 21 and the Paper `26.2.build.112-stable` API
-on JDK 25, both targeting Java 8 bytecode. The runtime matrix above records
-0.3.0-SNAPSHOT; it does not verify the new arrival chimes in game.
-
-See the [0.4.0 compatibility report](docs/compatibility.md) for build and runtime checks.
-
-The 0.3.3-SNAPSHOT build, including the opt-in hotel chime, passed 47 of 47 unit tests in a clean
-Spigot 1.13.2 API build. A separate clean build against Paper
-`26.3.build.218-stable` on JDK 25 also passed all 47 tests. The existing
-`0.3.3-26.3-beta.2` JAR was observed enabling normally on Paper 26.3 build 157;
-its executable classes and resources match the published 0.3.3-SNAPSHOT JAR,
-with differences limited to version metadata. This confirms startup, not the
-full ride scenario matrix or client audio. In-game listening checks remain necessary.
-
-Intended, but not individually runtime-tested: every other Minecraft release from 1.13 through 26.3, and the Bukkit, Spigot, and Purpur server families. The distributable compiles against the 1.13.2 API, uses no NMS or server-internal classes, and resolves the few APIs that changed — `World#getMinHeight`, plugin chunk tickets, chunk unload cancellation — reflectively. Treat untested versions as expected to work rather than verified.
+Intended, but not individually runtime-tested: every other Minecraft release from 1.13 through 26.4, and the Bukkit, Spigot, and Purpur server families. The distributable compiles against the 1.13.2 API, uses no NMS or server-internal classes, and resolves the few APIs that changed — `World#getMinHeight`, plugin chunk tickets, chunk unload cancellation — reflectively. Treat untested versions as expected to work rather than verified.
 
 Known limitations:
 
@@ -377,18 +360,18 @@ Build and test against the oldest supported API:
 .\gradlew.bat clean build --console=plain
 ```
 
-Cross-compile and test against the Paper 26.3 API with JDK 25:
+Cross-compile and test against the Paper 26.4 API with JDK 25:
 
 ```powershell
 .\gradlew.bat clean test --console=plain `
   '-PapiGroup=io.papermc.paper' `
   '-PapiArtifact=paper-api' `
-  '-PapiVersion=26.3.build.273-stable' `
+  '-PapiVersion=26.4.build.67-alpha' `
   '-PjavaToolchainVersion=25' `
   '-PjavaRelease=8'
 ```
 
-The build produces `SimpleLift-0.4.0.jar` together with a sources JAR.
+After cross-compiling, rerun the default `clean build` command above to produce the distributable `SimpleLift-0.4.1.jar` and sources JAR in `build/libs`.
 
 ## License
 
